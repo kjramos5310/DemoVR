@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test de Stroop - Pre-Test</title>
+
+    <!-- jsPsych 7.3.4 -->
+    <script src="https://unpkg.com/jspsych@7.3.4"></script>
+    <script src="https://unpkg.com/@jspsych/plugin-html-keyboard-response@1.1.2"></script>
+    <link href="https://unpkg.com/jspsych@7.3.4/css/jspsych.css" rel="stylesheet" />
+
+    <!-- Custom Stroop Task Logic -->
+    <script src="js/stroop-task.js"></script>
+
+    <style>
+        body {
+            background: #f5f7fa;
+        }
+    </style>
+</head>
+
+<body></body>
+<script>
+    // Get participant ID from URL or localStorage
+    const urlParams = new URLSearchParams(window.location.search);
+    let participantId = urlParams.get('participant');
+
+    if (!participantId) {
+        participantId = localStorage.getItem('vr_participant_id');
+    }
+
+    if (!participantId) {
+        alert('No se detectó un ID de participante. Redirigiendo a la página principal...');
+        window.location.href = '../index.html';
+    } else {
+        // Store in localStorage for consistency
+        localStorage.setItem('vr_participant_id', participantId);
+    }
+
+    // Initialize jsPsych
+    const jsPsych = initJsPsych({
+        on_finish: function () {
+            // Show completion message
+            const completionDiv = document.createElement('div');
+            completionDiv.style.cssText = 'text-align: center; padding: 40px; font-family: Arial;';
+            completionDiv.innerHTML = `
+                <h2 style="color: #28a745;">✅ Datos guardados exitosamente</h2>
+                <p>Puedes cerrar esta ventana y continuar con el siguiente test.</p>
+                <a href="../index.html" style="display: inline-block; margin-top: 20px; padding: 12px 30px; background: #667eea; color: white; text-decoration: none; border-radius: 8px; font-weight: bold;">
+                    Volver al menú principal
+                </a>
+            `;
+            document.body.appendChild(completionDiv);
+        }
+    });
+
+    // Create timeline
+    const timeline = createStroopTimeline('pre', participantId);
+
+    // Run experiment
+    jsPsych.run(timeline);
+</script>
+
+</html>

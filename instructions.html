@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Instrucciones del Experimento - Sistema VR</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f5f7fa;
+            padding: 20px;
+            line-height: 1.6;
+            color: #2c3e50;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            padding: 40px;
+        }
+
+        h1 {
+            color: #667eea;
+            margin-bottom: 10px;
+            font-size: 2.2em;
+        }
+
+        h2 {
+            color: #2c3e50;
+            margin-top: 30px;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #667eea;
+        }
+
+        h3 {
+            color: #667eea;
+            margin-top: 20px;
+            margin-bottom: 10px;
+        }
+
+        .alert {
+            background: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 5px;
+        }
+
+        .alert-info {
+            background: #d1ecf1;
+            border-left-color: #17a2b8;
+        }
+
+        .alert-success {
+            background: #d4edda;
+            border-left-color: #28a745;
+        }
+
+        .step-list {
+            counter-reset: step-counter;
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .step-list li {
+            counter-increment: step-counter;
+            margin-bottom: 20px;
+            padding-left: 50px;
+            position: relative;
+        }
+
+        .step-list li::before {
+            content: counter(step-counter);
+            position: absolute;
+            left: 0;
+            top: 0;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+
+        .key-instruction {
+            background: #f8f9fa;
+            padding: 10px 15px;
+            border-radius: 5px;
+            margin: 10px 0;
+            font-family: 'Courier New', monospace;
+            border-left: 3px solid #667eea;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+
+        th,
+        td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        th {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .btn-back {
+            display: inline-block;
+            padding: 12px 30px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: bold;
+            margin-top: 20px;
+            transition: transform 0.2s;
+        }
+
+        .btn-back:hover {
+            transform: translateY(-2px);
+        }
+
+        ul {
+            margin-left: 20px;
+            margin-top: 10px;
+        }
+
+        ul li {
+            margin-bottom: 8px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <h1>📖 Instrucciones del Experimento</h1>
+        <p style="color: #7f8c8d; margin-bottom: 30px;">
+            Sistema de Realidad Virtual para Análisis de Atención en Entornos de Aprendizaje
+        </p>
+
+        <div class="alert alert-info">
+            <strong>⏱️ Duración total:</strong> Aproximadamente 25 minutos
+            <br><strong>📱 Dispositivos necesarios:</strong> PC/Laptop + Meta Quest 2
+        </div>
+
+        <h2>🎯 Objetivo del Estudio</h2>
+        <p>
+            Este experimento analiza cómo la atención cambia antes y después de una experiencia de aprendizaje en
+            realidad virtual.
+            Utilizaremos pruebas cognitivas estándar y métricas de seguimiento ocular en VR para medir diferentes
+            aspectos de tu atención.
+        </p>
+
+        <h2>📋 Flujo del Experimento</h2>
+
+        <ol class="step-list">
+            <li>
+                <strong>Generación de ID de Participante</strong>
+                <p>Se te asignará un código único (ej: P1A2B3C4). Guarda este código, lo necesitarás para todas las
+                    fases.</p>
+            </li>
+
+            <li>
+                <strong>Pre-Test en PC/Laptop (5 minutos)</strong>
+                <p>Completarás dos pruebas cognitivas que miden tu atención base:</p>
+                <ul>
+                    <li><strong>Test de Stroop:</strong> Identifica el color de las palabras mostradas</li>
+                    <li><strong>Test Go/No-Go:</strong> Responde solo a ciertos estímulos</li>
+                </ul>
+            </li>
+
+            <li>
+                <strong>Experiencia VR en Meta Quest 2 (15 minutos)</strong>
+                <p>Te sumergirás en un aula virtual donde realizarás tareas de aprendizaje mientras el sistema registra
+                    tus métricas de atención.</p>
+            </li>
+
+            <li>
+                <strong>Post-Test en PC/Laptop (5 minutos)</strong>
+                <p>Repetirás las mismas pruebas cognitivas para medir cambios en tu atención.</p>
+            </li>
+
+            <li>
+                <strong>Descarga de Datos</strong>
+                <p>Al finalizar cada fase, se descargarán archivos CSV con tus resultados. Guárdalos todos en la misma
+                    carpeta.</p>
+            </li>
+        </ol>
+
+        <h2>🎮 Instrucciones Específicas por Fase</h2>
+
+        <h3>Fase 1 y 3: Tests Cognitivos (Pre/Post)</h3>
+
+        <div class="alert alert-success">
+            <strong>✅ Dispositivo:</strong> Realiza estos tests en tu PC o laptop, <strong>NO</strong> en el Quest 2.
+        </div>
+
+        <h4>Test de Stroop</h4>
+        <p>Verás palabras de colores en la pantalla. Tu tarea es <strong>identificar el COLOR de la tinta</strong>, no
+            leer la palabra.</p>
+
+        <div class="key-instruction">
+            <strong>Teclas de respuesta:</strong><br>
+            1 = ROJO &nbsp;|&nbsp; 2 = AZUL &nbsp;|&nbsp; 3 = VERDE &nbsp;|&nbsp; 4 = AMARILLO
+        </div>
+
+        <p><strong>Ejemplo:</strong></p>
+        <ul>
+            <li>Si ves la palabra "AZUL" escrita en tinta roja → presiona <strong>1</strong> (ROJO)</li>
+            <li>Si ves la palabra "ROJO" escrita en tinta azul → presiona <strong>2</strong> (AZUL)</li>
+        </ul>
+
+        <p><strong>Consejos:</strong></p>
+        <ul>
+            <li>Responde lo más rápido posible sin cometer errores</li>
+            <li>No leas la palabra, solo mira el color</li>
+            <li>Total: 40 intentos (~2.5 minutos)</li>
+        </ul>
+
+        <h4>Test Go/No-Go</h4>
+        <p>Verás círculos de colores aparecer en la pantalla:</p>
+
+        <div class="key-instruction">
+            <strong>🔵 Círculo AZUL (Go):</strong> Presiona ESPACIO lo más rápido posible<br>
+            <strong>🟠 Círculo NARANJA (No-Go):</strong> NO presiones nada, solo observa
+        </div>
+
+        <p><strong>Consejos:</strong></p>
+        <ul>
+            <li>Mantén tu dedo sobre la tecla ESPACIO, listo para responder</li>
+            <li>Es crucial que NO presiones cuando veas naranja</li>
+            <li>Total: 60 intentos (~2.5 minutos)</li>
+        </ul>
+
+        <h3>Fase 2: Experiencia VR</h3>
+
+        <div class="alert">
+            <strong>⚠️ Importante:</strong> Esta fase debe realizarse en el Meta Quest 2 usando el navegador Oculus.
+        </div>
+
+        <h4>Antes de comenzar:</h4>
+        <ol class="step-list">
+            <li>Enciende tu Meta Quest 2 y asegúrate de estar conectado a WiFi</li>
+            <li>Abre el navegador Oculus (Oculus Browser)</li>
+            <li>Navega a la URL del experimento (la que te proporcionará el investigador)</li>
+            <li>Haz clic en "Iniciar Experiencia VR"</li>
+            <li>Cuando aparezca el botón "Enter VR", presiónalo con el control</li>
+        </ol>
+
+        <h4>Durante la experiencia:</h4>
+        <ul>
+            <li><strong>Pizarra:</strong> Mantén tu atención en la pizarra virtual frente a ti</li>
+            <li><strong>Distractores:</strong> Aparecerán objetos y sonidos. Trata de mantener el foco en la pizarra
+            </li>
+            <li><strong>Targets (esferas amarillas):</strong> Cuando aparezcan, apunta con el rayo del control y haz
+                clic con el gatillo</li>
+            <li><strong>Libertad de movimiento:</strong> Puedes moverte y mirar alrededor, pero la pizarra es tu zona
+                principal de trabajo</li>
+        </ul>
+
+        <h4>Controles del Quest 2:</h4>
+        <table>
+            <thead>
+                <tr>
+                    <th>Control</th>
+                    <th>Función</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Control Derecho - Rayo Láser</td>
+                    <td>Apuntar a objetos interactivos</td>
+                </tr>
+                <tr>
+                    <td>Gatillo (Trigger)</td>
+                    <td>Hacer clic en targets amarillos</td>
+                </tr>
+                <tr>
+                    <td>Movimiento de Cabeza</td>
+                    <td>Mirar alrededor (se registra automáticamente)</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <h2>💾 Descarga de Datos</h2>
+
+        <p>Al finalizar cada prueba, se descargará automáticamente un archivo CSV. Los archivos serán:</p>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Fase</th>
+                    <th>Nombre del Archivo</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Pre-Test Stroop</td>
+                    <td>stroop_pre_[TU_ID].csv</td>
+                </tr>
+                <tr>
+                    <td>Pre-Test Go/No-Go</td>
+                    <td>gonogo_pre_[TU_ID].csv</td>
+                </tr>
+                <tr>
+                    <td>Experiencia VR</td>
+                    <td>vr_logging_[TU_ID].csv</td>
+                </tr>
+                <tr>
+                    <td>Post-Test Stroop</td>
+                    <td>stroop_post_[TU_ID].csv</td>
+                </tr>
+                <tr>
+                    <td>Post-Test Go/No-Go</td>
+                    <td>gonogo_post_[TU_ID].csv</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <div class="alert alert-info">
+            <strong>💡 Tip:</strong> Guarda todos los archivos CSV en una sola carpeta. El investigador los necesitará
+            para el análisis.
+        </div>
+
+        <h2>❓ Preguntas Frecuentes</h2>
+
+        <h3>¿Qué pasa si me equivoco en una respuesta?</h3>
+        <p>No te preocupes, continúa normalmente. Los tests están diseñados para medir tu rendimiento general, no la
+            perfección.</p>
+
+        <h3>¿Puedo tomar descansos entre fases?</h3>
+        <p>Sí, puedes descansar brevemente entre Pre-Test, VR y Post-Test. Sin embargo, completa cada test individual
+            sin pausas.</p>
+
+        <h3>¿Qué hago si la experiencia VR no carga?</h3>
+        <p>Verifica que estés usando el navegador Oculus en el Quest 2 y que tengas buena conexión WiFi. Si el problema
+            persiste, contacta al investigador.</p>
+
+        <h3>¿Puedo repetir alguna fase?</h3>
+        <p>No. Cada participante debe completar el experimento una sola vez para que los datos sean válidos.</p>
+
+        <div style="text-align: center; margin-top: 40px;">
+            <a href="index.html" class="btn-back">← Volver a la página principal</a>
+        </div>
+
+        <div
+            style="text-align: center; margin-top: 40px; padding-top: 20px; border-top: 1px solid #e0e0e0; color: #7f8c8d;">
+            <p><strong>Universidad ESPE - Ecuador</strong></p>
+            <p>Si tienes dudas, consulta con el investigador antes de comenzar.</p>
+        </div>
+    </div>
+</body>
+
+</html>

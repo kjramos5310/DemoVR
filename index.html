@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema VR - Análisis de Atención en Aprendizaje</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            max-width: 800px;
+            width: 100%;
+            padding: 40px;
+        }
+
+        h1 {
+            color: #2c3e50;
+            margin-bottom: 10px;
+            font-size: 2em;
+        }
+
+        .subtitle {
+            color: #7f8c8d;
+            margin-bottom: 30px;
+            font-size: 1.1em;
+        }
+
+        .participant-section {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            border-left: 4px solid #667eea;
+        }
+
+        .participant-section h2 {
+            color: #2c3e50;
+            font-size: 1.3em;
+            margin-bottom: 15px;
+        }
+
+        .participant-id-display {
+            background: white;
+            padding: 15px;
+            border-radius: 8px;
+            font-family: 'Courier New', monospace;
+            font-size: 1.2em;
+            color: #667eea;
+            font-weight: bold;
+            text-align: center;
+            margin-top: 10px;
+            border: 2px dashed #667eea;
+        }
+
+        .phase-container {
+            margin-bottom: 30px;
+        }
+
+        .phase-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 15px 20px;
+            border-radius: 10px 10px 0 0;
+            font-size: 1.2em;
+            font-weight: bold;
+        }
+
+        .phase-content {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 0 0 10px 10px;
+            border: 2px solid #667eea;
+            border-top: none;
+        }
+
+        .phase-description {
+            color: #555;
+            margin-bottom: 15px;
+            line-height: 1.6;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 30px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: bold;
+            transition: transform 0.2s, box-shadow 0.2s;
+            border: none;
+            cursor: pointer;
+            font-size: 1em;
+            margin: 5px;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn:active {
+            transform: translateY(0);
+        }
+
+        .btn-secondary {
+            background: linear-gradient(135deg, #95a5a6 0%, #7f8c8d 100%);
+        }
+
+        .btn-vr {
+            background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+            font-size: 1.1em;
+            padding: 15px 40px;
+        }
+
+        .device-info {
+            background: #fff3cd;
+            border: 1px solid #ffc107;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 20px;
+            color: #856404;
+        }
+
+        .device-info.vr-ready {
+            background: #d4edda;
+            border-color: #28a745;
+            color: #155724;
+        }
+
+        .footer {
+            text-align: center;
+            color: #7f8c8d;
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid #e0e0e0;
+            font-size: 0.9em;
+        }
+
+        .status-indicator {
+            display: inline-block;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            margin-right: 8px;
+        }
+
+        .status-pending {
+            background: #95a5a6;
+        }
+
+        .status-ready {
+            background: #28a745;
+        }
+
+        .status-complete {
+            background: #667eea;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🧠 Sistema VR - Análisis de Atención</h1>
+        <p class="subtitle">Estudio de atención en entornos de aprendizaje mediante Realidad Virtual</p>
+
+        <!-- Participant ID Section -->
+        <div class="participant-section">
+            <h2>📋 Identificador de Participante</h2>
+            <p>Tu ID único para este estudio:</p>
+            <div class="participant-id-display" id="participant-display">Generando...</div>
+            <p style="margin-top: 10px; color: #666; font-size: 0.9em;">
+                <strong>Importante:</strong> Anota este ID. Lo necesitarás para todas las fases del experimento.
+            </p>
+        </div>
+
+        <!-- Instructions Link -->
+        <div style="text-align: center; margin-bottom: 30px;">
+            <a href="instructions.html" class="btn btn-secondary" target="_blank">
+                📖 Ver Instrucciones Completas
+            </a>
+        </div>
+
+        <!-- Phase 1: Pre-Test -->
+        <div class="phase-container">
+            <div class="phase-header">
+                <span class="status-indicator status-ready"></span>
+                Fase 1: Pre-Test (5 minutos) - En PC/Laptop
+            </div>
+            <div class="phase-content">
+                <p class="phase-description">
+                    Completa dos pruebas cognitivas para medir tu atención base:
+                    <br>• <strong>Test de Stroop:</strong> Identifica el color de las palabras
+                    <br>• <strong>Test Go/No-Go:</strong> Responde rápidamente a estímulos específicos
+                </p>
+                <a href="jspsych/stroop-pre.html" class="btn" target="_blank">▶️ Iniciar Test de Stroop</a>
+                <a href="jspsych/gonogo-pre.html" class="btn" target="_blank">▶️ Iniciar Test Go/No-Go</a>
+            </div>
+        </div>
+
+        <!-- Phase 2: VR Experience -->
+        <div class="phase-container">
+            <div class="phase-header">
+                <span class="status-indicator status-ready"></span>
+                Fase 2: Experiencia VR (15 minutos) - En Meta Quest 2
+            </div>
+            <div class="phase-content">
+                <p class="phase-description">
+                    Sumérgete en un entorno de aprendizaje virtual. Usarás tu Meta Quest 2 para interactuar con una clase virtual.
+                    <br>• Duración: ~12 minutos de experiencia activa
+                    <br>• Dispositivo: Meta Quest 2 (usar navegador Oculus)
+                </p>
+                <a href="vr/experience.html" class="btn btn-vr">🥽 Iniciar Experiencia VR</a>
+                
+                <div id="device-info" class="device-info">
+                    <strong>ℹ️ Detección de dispositivo:</strong> <span id="device-type">Verificando...</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Phase 3: Post-Test -->
+        <div class="phase-container">
+            <div class="phase-header">
+                <span class="status-indicator status-ready"></span>
+                Fase 3: Post-Test (5 minutos) - En PC/Laptop
+            </div>
+            <div class="phase-content">
+                <p class="phase-description">
+                    Repite las mismas pruebas cognitivas para medir cambios en tu atención después de la experiencia VR.
+                </p>
+                <a href="jspsych/stroop-post.html" class="btn" target="_blank">▶️ Test de Stroop (Post)</a>
+                <a href="jspsych/gonogo-post.html" class="btn" target="_blank">▶️ Test Go/No-Go (Post)</a>
+            </div>
+        </div>
+
+        <div class="footer">
+            <p><strong>Universidad ESPE - Ecuador</strong></p>
+            <p>Tesis de Ingeniería en TI | Sistema WebXR de Análisis de Atención</p>
+            <p style="margin-top: 10px;">Duración total del experimento: ~25 minutos</p>
+        </div>
+    </div>
+
+    <script>
+        // Generate or retrieve participant ID
+        function getOrCreateParticipantId() {
+            let participantId = localStorage.getItem('vr_participant_id');
+            
+            if (!participantId) {
+                // Generate new ID: P + timestamp + random
+                const timestamp = Date.now().toString(36);
+                const random = Math.random().toString(36).substring(2, 6);
+                participantId = `P${timestamp}${random}`.toUpperCase();
+                localStorage.setItem('vr_participant_id', participantId);
+            }
+            
+            return participantId;
+        }
+
+        // Display participant ID
+        const participantId = getOrCreateParticipantId();
+        document.getElementById('participant-display').textContent = participantId;
+
+        // Detect device type
+        function detectDevice() {
+            const userAgent = navigator.userAgent.toLowerCase();
+            const deviceInfoElement = document.getElementById('device-info');
+            const deviceTypeElement = document.getElementById('device-type');
+            
+            // Check for Quest/Oculus browser
+            if (userAgent.includes('oculusbrowser') || userAgent.includes('quest')) {
+                deviceTypeElement.textContent = 'Meta Quest 2 detectado ✅ - Listo para VR';
+                deviceInfoElement.className = 'device-info vr-ready';
+            } 
+            // Check for WebXR support
+            else if ('xr' in navigator) {
+                navigator.xr.isSessionSupported('immersive-vr').then((supported) => {
+                    if (supported) {
+                        deviceTypeElement.textContent = 'Dispositivo compatible con WebXR ✅';
+                        deviceInfoElement.className = 'device-info vr-ready';
+                    } else {
+                        deviceTypeElement.textContent = 'PC/Laptop (modo preview disponible)';
+                    }
+                });
+            } else {
+                deviceTypeElement.textContent = 'PC/Laptop (completa Pre-test y Post-test aquí)';
+            }
+        }
+
+        detectDevice();
+
+        // Add participant ID to all links
+        document.addEventListener('DOMContentLoaded', function() {
+            const links = document.querySelectorAll('a[href^="jspsych/"], a[href^="vr/"]');
+            links.forEach(link => {
+                const url = new URL(link.href);
+                url.searchParams.set('participant', participantId);
+                link.href = url.toString();
+            });
+        });
+    </script>
+</body>
+</html>

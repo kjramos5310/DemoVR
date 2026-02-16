@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Go/No-Go - Post-Test</title>
+
+    <!-- jsPsych 7.3.4 -->
+    <script src="https://unpkg.com/jspsych@7.3.4"></script>
+    <script src="https://unpkg.com/@jspsych/plugin-html-keyboard-response@1.1.2"></script>
+    <link href="https://unpkg.com/jspsych@7.3.4/css/jspsych.css" rel="stylesheet" />
+
+    <!-- Custom Go/No-Go Task Logic -->
+    <script src="js/gonogo-task.js"></script>
+
+    <style>
+        body {
+            background: #f5f7fa;
+        }
+    </style>
+</head>
+
+<body></body>
+<script>
+    // Get participant ID from URL or localStorage
+    const urlParams = new URLSearchParams(window.location.search);
+    let participantId = urlParams.get('participant');
+
+    if (!participantId) {
+        participantId = localStorage.getItem('vr_participant_id');
+    }
+
+    if (!participantId) {
+        alert('No se detectó un ID de participante. Redirigiendo a la página principal...');
+        window.location.href = '../index.html';
+    } else {
+        // Store in localStorage for consistency
+        localStorage.setItem('vr_participant_id', participantId);
+    }
+
+    // Initialize jsPsych
+    const jsPsych = initJsPsych({
+        on_finish: function () {
+            // Show completion message
+            const completionDiv = document.createElement('div');
+            completionDiv.style.cssText = 'text-align: center; padding: 40px; font-family: Arial;';
+            completionDiv.innerHTML = `
+                <h2 style="color: #28a745;">🎉 ¡Experimento Completado!</h2>
+                <p style="font-size: 1.2em; margin: 20px 0;">¡Has completado exitosamente todas las pruebas!</p>
+                <div style="background: #fff3cd; padding: 20px; border-radius: 10px; border: 2px solid #ffc107; margin: 30px auto; max-width: 600px;">
+                    <p style="color: #856404; font-weight: bold; margin-bottom: 10px;">📋 Siguiente paso:</p>
+                    <p style="color: #856404;">Asegúrate de haber descargado TODOS los archivos CSV:</p>
+                    <ul style="text-align: left; color: #856404; margin-top: 10px;">
+                        <li>stroop_pre_[ID].csv</li>
+                        <li>gonogo_pre_[ID].csv</li>
+                        <li>vr_logging_[ID].csv</li>
+                        <li>stroop_post_[ID].csv</li>
+                        <li>gonogo_post_[ID].csv</li>
+                    </ul>
+                    <p style="color: #856404; margin-top: 15px;">Entrégalos al investigador en una sola carpeta.</p>
+                </div>
+                <a href="../index.html" style="display: inline-block; margin-top: 20px; padding: 12px 30px; background: #667eea; color: white; text-decoration: none; border-radius: 8px; font-weight: bold;">
+                    Volver al menú principal
+                </a>
+            `;
+            document.body.appendChild(completionDiv);
+        }
+    });
+
+    // Create timeline
+    const timeline = createGoNoGoTimeline('post', participantId);
+
+    // Run experiment
+    jsPsych.run(timeline);
+</script>
+
+</html>
